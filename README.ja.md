@@ -28,4 +28,6 @@ let han = (
 
 C で初めての組み込み作品を作って、何ができるのかを日本語・英語・ドイツ語・韓国語で少しずつ紹介してみたいです。
 
-<img src="./assets/github-stats.svg" width="510" alt="xiaohantiko の GitHub での公開活動の統計">
+<a href="https://github.com/xiaohantiko/xiaohantiko/actions/workflows/refresh-profile.yml" title="更新履歴を確認する・手動で更新する">
+  <img src="./assets/github-stats.svg" width="510" alt="xiaohantiko の GitHub での公開活動の統計">
+</a>

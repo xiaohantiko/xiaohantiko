@@ -1,9 +1,11 @@
 """Render the profile card with public GitHub data. Run with an authenticated gh CLI."""
+from datetime import datetime
 from html import escape
 import json
 from math import tau
 from pathlib import Path
 import subprocess
+from zoneinfo import ZoneInfo
 
 
 LOGIN = "xiaohantiko"
@@ -24,7 +26,6 @@ query($login:String!, $prs:String!, $issues:String!) {
   user(login:$login) {
     followers { totalCount }
     contributionsCollection {
-      endedAt
       commits: commitContributionsByRepository(maxRepositories:100) {
         repository { id visibility }
         contributions { totalCount }
@@ -84,7 +85,7 @@ def public_activity():
         "issues": data["issues"]["issueCount"],
         "repositories": len(repositories),
         "followers": data["user"]["followers"]["totalCount"],
-        "date": collection["endedAt"][:10],
+        "date": datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat(),
     }
 
 
@@ -138,7 +139,7 @@ def render(stats):
     description = "; ".join(f"{label}: {stats[key]}" for key, label, _ in rows)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="736" height="302" viewBox="0 0 736 302" role="img" aria-labelledby="title desc">
   <title id="title">{LOGIN}'s GitHub Stats</title>
-  <desc id="desc">{escape(description)}. Public activity only. Stars on owned non-fork repositories. Repositories with commit, issue, pull request or review contributions in the last year. Grade {grade} uses the unofficial GitHub Readme Stats formula. Updated {stats["date"]} UTC.</desc>
+  <desc id="desc">{escape(description)}. Public activity only. Stars on owned non-fork repositories. Repositories with commit, issue, pull request or review contributions in the last year. Grade {grade} uses the unofficial GitHub Readme Stats formula. Updated {stats["date"]} UTC+8.</desc>
   <style>
     svg {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
     .panel {{ fill: #fff; stroke: #d8dee4; }}
@@ -162,7 +163,7 @@ def render(stats):
     <circle class="arc" cx="611" cy="166" r="62" stroke-dasharray="{circumference * progress / 100:.2f} {circumference:.2f}" stroke-linecap="round" transform="rotate(-90 611 166)"/>
   </g>
   <text class="grade" x="611" y="180" text-anchor="middle">{grade}</text>
-  <text class="note" x="28" y="283">Public activity · {stats["date"]} UTC</text>
+  <text class="note" x="28" y="283">Public activity · {stats["date"]} UTC+8</text>
   <text class="note" x="709" y="283" text-anchor="end">Unofficial GitHub Readme Stats grade</text>
 </svg>
 '''

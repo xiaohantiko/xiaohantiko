@@ -26,4 +26,6 @@ I like tinkering with the little things in software that only last a few seconds
 
 I want to build my first embedded project in C. Then I’ll try explaining what it does in Japanese, English, German, and Korean, even if it’s just a few sentences in each.
 
-<img src="./assets/github-stats.svg" width="510" alt="xiaohantiko's public GitHub activity statistics">
+<a href="https://github.com/xiaohantiko/xiaohantiko/actions/workflows/refresh-profile.yml" title="View refresh history or run the workflow">
+  <img src="./assets/github-stats.svg" width="510" alt="xiaohantiko's public GitHub activity statistics">
+</a>

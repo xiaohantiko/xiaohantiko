@@ -26,4 +26,6 @@ let han = (
 
 我想用 C 做出自己的第一个嵌入式小作品，再试着用日语、英语、德语和韩语各说几句，介绍它能做什么。
 
-<img src="./assets/github-stats.svg" width="510" alt="xiaohantiko 的 GitHub 公开活动统计">
+<a href="https://github.com/xiaohantiko/xiaohantiko/actions/workflows/refresh-profile.yml" title="查看刷新记录或手动更新">
+  <img src="./assets/github-stats.svg" width="510" alt="xiaohantiko 的 GitHub 公开活动统计">
+</a>

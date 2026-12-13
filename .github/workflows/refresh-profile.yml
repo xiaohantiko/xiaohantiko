@@ -2,8 +2,13 @@ name: Refresh profile graphics
 
 on:
   schedule:
-    # 08:17 in Asia/Shanghai.
-    - cron: '17 0 * * *'
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths-ignore:
+      - assets/contribution-snake.svg
+      - assets/contribution-snake-dark.svg
+      - assets/github-stats.svg
   workflow_dispatch:
 
 concurrency:
