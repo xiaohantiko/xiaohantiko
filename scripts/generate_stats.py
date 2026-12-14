@@ -26,6 +26,8 @@ query($login:String!, $prs:String!, $issues:String!) {
   user(login:$login) {
     followers { totalCount }
     contributionsCollection {
+      contributionCalendar { totalContributions }
+      restrictedContributionsCount
       commits: commitContributionsByRepository(maxRepositories:100) {
         repository { id visibility }
         contributions { totalCount }
@@ -80,6 +82,9 @@ def public_activity():
             counts[kind] = sum(row["contributions"]["totalCount"] for row in public_rows)
     return {
         **counts,
+        # The profile calendar already includes shared private activity.
+        "contributions": collection["contributionCalendar"]["totalContributions"],
+        "includes_private": collection["restrictedContributionsCount"] > 0,
         "stars": public_stars(),
         "prs": data["prs"]["issueCount"],
         "issues": data["issues"]["issueCount"],
@@ -122,11 +127,12 @@ def activity_rank(stats):
 
 def render(stats):
     rows = (
-        ("stars", "Total Stars Earned", '<path d="m12 2.2 3 6.1 6.7 1-4.85 4.7 1.15 6.7-6-3.15-6 3.15 1.15-6.7-4.85-4.7 6.7-1z"/>'),
-        ("commits", "Total Commits (last year)", '<path d="M3.4 10a8.7 8.7 0 1 1 .7 6.1M3 4.8V10h5.2M12 7v5l3.2 2"/>'),
-        ("prs", "Total PRs", '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M6 7.2v9.6M18 16.8v-6A5.8 5.8 0 0 0 12.2 5H12m2.4-2.5L12 5l2.4 2.5"/>'),
-        ("issues", "Total Issues", '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.8m0 3h.01"/>'),
-        ("repositories", "Contributed to (last year)", '<path d="M5 4.3A1.8 1.8 0 0 1 6.8 2.5h12.7v16H7a2 2 0 0 1 0-4h12.5M5 4.3v12.2m3 2.2v3l2-1.2 2 1.2v-3"/>'),
+        ("contributions", "Contributions (last year)", '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>'),
+        ("stars", "Public stars earned", '<path d="m12 2.2 3 6.1 6.7 1-4.85 4.7 1.15 6.7-6-3.15-6 3.15 1.15-6.7-4.85-4.7 6.7-1z"/>'),
+        ("commits", "Public commits (last year)", '<path d="M3.4 10a8.7 8.7 0 1 1 .7 6.1M3 4.8V10h5.2M12 7v5l3.2 2"/>'),
+        ("prs", "Public PRs", '<circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M6 7.2v9.6M18 16.8v-6A5.8 5.8 0 0 0 12.2 5H12m2.4-2.5L12 5l2.4 2.5"/>'),
+        ("issues", "Public issues", '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.8m0 3h.01"/>'),
+        ("repositories", "Public repos (last year)", '<path d="M5 4.3A1.8 1.8 0 0 1 6.8 2.5h12.7v16H7a2 2 0 0 1 0-4h12.5M5 4.3v12.2m3 2.2v3l2-1.2 2 1.2v-3"/>'),
     )
     grade, progress = activity_rank(stats)
     circumference = 62 * tau
@@ -137,9 +143,10 @@ def render(stats):
   <text x="69" y="{y}">{label}:</text>
   <text x="401" y="{y}">{stats[key]:,}</text>''')
     description = "; ".join(f"{label}: {stats[key]}" for key, label, _ in rows)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="736" height="302" viewBox="0 0 736 302" role="img" aria-labelledby="title desc">
+    scope = "Total includes private contributions" if stats["includes_private"] else "GitHub contribution calendar"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="736" height="342" viewBox="0 0 736 342" role="img" aria-labelledby="title desc">
   <title id="title">{LOGIN}'s GitHub Stats</title>
-  <desc id="desc">{escape(description)}. Public activity only. Stars on owned non-fork repositories. Repositories with commit, issue, pull request or review contributions in the last year. Grade {grade} uses the unofficial GitHub Readme Stats formula. Updated {stats["date"]} UTC+8.</desc>
+  <desc id="desc">{escape(description)}. {scope}. Stars on owned public non-fork repositories. Public repositories with commit, issue, pull request or review contributions in the last year. Grade {grade} uses public activity and the unofficial GitHub Readme Stats formula. Updated {stats["date"]} UTC+8.</desc>
   <style>
     svg {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
     .panel {{ fill: #fff; stroke: #d8dee4; }}
@@ -155,16 +162,16 @@ def render(stats):
       .track {{ stroke: #24384e; }} .note {{ fill: #9caab9; }}
     }}
   </style>
-  <rect class="panel" x=".5" y=".5" width="735" height="301" rx="12"/>
+  <rect class="panel" x=".5" y=".5" width="735" height="341" rx="12"/>
   <text class="heading" x="28" y="49">{LOGIN}'s GitHub Stats</text>
 {chr(10).join(row_markup)}
   <g fill="none" stroke-width="9">
-    <circle class="track" cx="611" cy="166" r="62"/>
-    <circle class="arc" cx="611" cy="166" r="62" stroke-dasharray="{circumference * progress / 100:.2f} {circumference:.2f}" stroke-linecap="round" transform="rotate(-90 611 166)"/>
+    <circle class="track" cx="611" cy="186" r="62"/>
+    <circle class="arc" cx="611" cy="186" r="62" stroke-dasharray="{circumference * progress / 100:.2f} {circumference:.2f}" stroke-linecap="round" transform="rotate(-90 611 186)"/>
   </g>
-  <text class="grade" x="611" y="180" text-anchor="middle">{grade}</text>
-  <text class="note" x="28" y="283">Public activity · {stats["date"]} UTC+8</text>
-  <text class="note" x="709" y="283" text-anchor="end">Unofficial GitHub Readme Stats grade</text>
+  <text class="grade" x="611" y="200" text-anchor="middle">{grade}</text>
+  <text class="note" x="28" y="323">{scope} · {stats["date"]} UTC+8</text>
+  <text class="note" x="709" y="323" text-anchor="end">Unofficial grade based on public activity</text>
 </svg>
 '''
 
