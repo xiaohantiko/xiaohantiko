@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="736" height="342" viewBox="0 0 736 342" role="img" aria-labelledby="title desc">
   <title id="title">xiaohantiko's GitHub Stats</title>
-  <desc id="desc">Contributions (last year): 292; Public stars earned: 0; Public commits (last year): 52; Public PRs: 3; Public issues: 1; Public repos (last year): 10. Total includes private contributions. Stars on owned public non-fork repositories. Public repositories with commit, issue, pull request or review contributions in the last year. Grade C uses public activity and the unofficial GitHub Readme Stats formula. Updated 2026-12-17 UTC+8.</desc>
+  <desc id="desc">Contributions (last year): 292; Public stars earned: 0; Public commits (last year): 52; Public PRs: 3; Public issues: 1; Public repos (last year): 10. Total includes private contributions. Stars on owned public non-fork repositories. Public repositories with commit, issue, pull request or review contributions in the last year. Grade C uses public activity and the unofficial GitHub Readme Stats formula. Updated 2026-12-18 UTC+8.</desc>
   <style>
     svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
     .panel { fill: #fff; stroke: #d8dee4; }
@@ -41,6 +41,6 @@
     <circle class="arc" cx="611" cy="186" r="62" stroke-dasharray="16.52 389.56" stroke-linecap="round" transform="rotate(-90 611 186)"/>
   </g>
   <text class="grade" x="611" y="200" text-anchor="middle">C</text>
-  <text class="note" x="28" y="323">Total includes private contributions · 2026-12-17 UTC+8</text>
+  <text class="note" x="28" y="323">Total includes private contributions · 2026-12-18 UTC+8</text>
   <text class="note" x="709" y="323" text-anchor="end">Unofficial grade based on public activity</text>
 </svg>
