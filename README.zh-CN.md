@@ -9,18 +9,18 @@ let han = (
 )
 ```
 
-我喜欢琢磨软件里那些只占几秒钟的小事。比如打开 Codex，我给它做了段开场动画，壁纸和字幕都能自己换。赶时间的时候，按一下 Esc 就能跳过。[Codex Startup for macOS](https://github.com/xiaohantiko/codex-startup-showcase)
+我平时写软件，最近还在想办法让一只机械蝴蝶飞起来。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-snake-dark.svg">
   <img src="./assets/contribution-snake.svg" alt="贪吃蛇沿着 xiaohantiko 过去一年的 GitHub 贡献格子移动">
 </picture>
 
-## 我做的几个项目
+## 我在做的项目
 
-- **宇伴**是个住在 QQ 里的 AI 伙伴。它能定时来打招呼，也能等人把话说完。跟它说一句「先听我说完」，就可以把一件事分几条发，等你说「我讲完了」它再接话。[看看宇伴](https://github.com/xiaohantiko/yuban-showcase)
-- **漫序 Studio** 是我做的 Mac 漫剧工作台。打开示例《灯塔来信》，可以从一张角色卡开始，给角色选参考图，再把出场的动作写进分镜。[打开漫序 Studio](https://github.com/xiaohantiko/manxu-studio-showcase)
-- 做**易历**时，我碰到过一个有意思的细节。立春交节前后，哪怕公历日期相同，年柱也可能不同。易历会按出生地时区和交节时刻排盘，在 Mac 和 Windows 上都可以离线用。[看看易历](https://github.com/xiaohantiko/yili-macos)
+- **[四翼遥控仿生蝴蝶](https://github.com/xiaohantiko/bionic-butterfly)** 左右各用一只舵机，带动同侧的前后两片翅膀。目前我还在台架上验证供电和控制，尚未试飞。
+- **[宇伴（Yuban）](https://github.com/xiaohantiko/yuban-showcase)** 是我做的 AI 伙伴，平时在 QQ 里陪我聊天。想把一件事分几条消息讲时，我会先说「先听我说完」。等我说「我讲完了」，它才接话。
+- **[Codex Startup for macOS](https://github.com/xiaohantiko/codex-startup-showcase)** 会在打开 Codex 或 ChatGPT 前播放一段开场动画。壁纸和字幕都能自己换，赶时间就按 Esc 跳过。
 
 ## 2027 年的目标
 

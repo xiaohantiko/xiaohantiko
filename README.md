@@ -9,18 +9,18 @@ let han = (
 )
 ```
 
-I like tinkering with the little things in software that only last a few seconds. I made an opening animation for Codex with a wallpaper and caption I can change. When I'm in a hurry, I just hit Esc. [Codex Startup for macOS](https://github.com/xiaohantiko/codex-startup-showcase)
+I make apps, and lately I've been trying to get a mechanical butterfly off the ground.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contribution-snake-dark.svg">
   <img src="./assets/contribution-snake.svg" alt="A snake eating squares on xiaohantiko's GitHub contribution graph over the past year">
 </picture>
 
-## A few things I've built
+## What I'm working on
 
-- **Yuban** is an AI companion that lives in QQ. It can check in at a time I choose. If I have a story to tell, I can ask it to wait, send a few messages, and tell it when I'm ready for a reply. [Explore Yuban](https://github.com/xiaohantiko/yuban-showcase)
-- **Manxu Studio** is my Mac app for planning motion comics. In the sample project, *A Letter from the Lighthouse*, you can pick a reference image for a character, then storyboard what they do in their first scene. [Explore Manxu Studio](https://github.com/xiaohantiko/manxu-studio-showcase)
-- **YiLi** taught me a curious detail about the Four Pillars calendar. Two people born on the same day can have different year pillars if one was born before *Lichun* (the Start of Spring) and the other after it. YiLi accounts for the local time zone at birth and the precise timing of the solar terms. It works offline on Mac and Windows. [Explore YiLi](https://github.com/xiaohantiko/yili-macos)
+- **[Bionic Butterfly](https://github.com/xiaohantiko/bionic-butterfly)** is my design for a remote-controlled butterfly with four wings and just two servos. Each servo drives a pair of wings. I'm testing the power and control systems on the bench before the first flight test.
+- **[Yuban](https://github.com/xiaohantiko/yuban-showcase)** is an AI companion I built for QQ. When I want to tell a story over several messages, I can ask it to wait until I'm done before replying.
+- **[Codex Startup for macOS](https://github.com/xiaohantiko/codex-startup-showcase)** plays a short animation before opening Codex or ChatGPT. I can change the wallpaper and caption, or hit Esc to skip it when I'm in a hurry.
 
 ## My goal for 2027
 
